@@ -1,0 +1,11 @@
+name: CI inicial
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verificar-execucao:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirmar execução
+        run: echo "GitHub Actions funcionando no nature-gestao."
