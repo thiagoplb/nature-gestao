@@ -103,6 +103,7 @@ jobs:
           cp "$JUNIT" backend/test-results/junit.xml
           cp "$LCOV" frontend/coverage/lcov.info
           sed -i 's#^SF:src/#SF:frontend/src/#' frontend/coverage/lcov.info
+          sed -i 's#<source>app</source>#<source>backend/app</source>#' backend/coverage.xml
       - uses: SonarSource/sonarqube-scan-action@v5
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
