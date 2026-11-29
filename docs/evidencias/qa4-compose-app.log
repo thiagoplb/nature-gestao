@@ -1,0 +1,152 @@
+app-1  | INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+app-1  | INFO  [alembic.runtime.migration] Will assume transactional DDL.
+app-1  | INFO  [alembic.runtime.migration] Running upgrade  -> 0001, Initial schema with existence guards.
+app-1  | INFO:     Started server process [1]
+app-1  | INFO:     Waiting for application startup.
+app-1  | INFO:     Application startup complete.
+app-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+app-1  | INFO:     172.25.0.1:40674 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:40686 - "GET /api/products HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:40688 - "GET /api/imports HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:58954 - "GET /api/products HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:58954 - "GET /api/imports HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:58968 - "GET /health HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:58972 - "GET /v1/models HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/health HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "GET /produtos HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "GET /assets/index-B5zHnB3C.js HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52932 - "GET /assets/index-5SiApdHV.css HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "GET /api/products HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/layouts HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/layouts HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "GET /fornecedores HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52932 - "GET /api/layouts HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "GET /api/suppliers HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "POST /api/suppliers HTTP/1.1" 201 Created
+app-1  | INFO:     172.25.0.1:52918 - "POST /api/suppliers HTTP/1.1" 201 Created
+app-1  | INFO:     172.25.0.1:52918 - "POST /api/suppliers HTTP/1.1" 409 Conflict
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/suppliers HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "GET /api/products HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "POST /api/products HTTP/1.1" 201 Created
+app-1  | INFO:     172.25.0.1:52918 - "POST /api/products HTTP/1.1" 201 Created
+app-1  | INFO:     172.25.0.1:52918 - "POST /api/products HTTP/1.1" 201 Created
+app-1  | INFO:     172.25.0.1:52918 - "POST /api/products HTTP/1.1" 201 Created
+app-1  | INFO:     172.25.0.1:52918 - "PUT /api/products/1 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "POST /api/products HTTP/1.1" 409 Conflict
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/products HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "GET /importacoes HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "GET /api/imports HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52932 - "GET /api/suppliers HTTP/1.1" 200 OK
+app-1  | {"timestamp": "2026-11-29T18:16:37.648786+00:00", "level": "INFO", "event": "import.started", "import_id": "e790766d-61af-4d9a-8564-e74cabbd16df", "supplier_id": 1, "file_name": "Fornecedor_1.pdf", "reason": null, "item_count": null, "pending_count": null}
+app-1  | {"timestamp": "2026-11-29T18:16:37.661399+00:00", "level": "INFO", "event": "import.extracted", "import_id": "e790766d-61af-4d9a-8564-e74cabbd16df", "supplier_id": 1, "file_name": "Fornecedor_1.pdf", "reason": null, "item_count": 4, "pending_count": 4}
+app-1  | INFO:     172.25.0.1:52932 - "POST /api/imports HTTP/1.1" 201 Created
+app-1  | INFO:     172.25.0.1:52918 - "GET /api/products HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52932 - "GET /api/imports/e790766d-61af-4d9a-8564-e74cabbd16df HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports/e790766d-61af-4d9a-8564-e74cabbd16df HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52932 - "PATCH /api/imports/e790766d-61af-4d9a-8564-e74cabbd16df/items/1 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52932 - "PATCH /api/imports/e790766d-61af-4d9a-8564-e74cabbd16df/items/1 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52932 - "PATCH /api/imports/e790766d-61af-4d9a-8564-e74cabbd16df/items/2 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52932 - "PATCH /api/imports/e790766d-61af-4d9a-8564-e74cabbd16df/items/2 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52932 - "PATCH /api/imports/e790766d-61af-4d9a-8564-e74cabbd16df/items/3 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52932 - "PATCH /api/imports/e790766d-61af-4d9a-8564-e74cabbd16df/items/4 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports/e790766d-61af-4d9a-8564-e74cabbd16df HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports/e790766d-61af-4d9a-8564-e74cabbd16df HTTP/1.1" 200 OK
+app-1  | {"timestamp": "2026-11-29T18:16:38.260617+00:00", "level": "INFO", "event": "import.confirmed", "import_id": "e790766d-61af-4d9a-8564-e74cabbd16df", "supplier_id": 1, "file_name": "Fornecedor_1.pdf", "reason": null, "item_count": 4, "pending_count": 0}
+app-1  | INFO:     172.25.0.1:52932 - "POST /api/imports/e790766d-61af-4d9a-8564-e74cabbd16df/confirm HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports/e790766d-61af-4d9a-8564-e74cabbd16df HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52932 - "GET /api/imports HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "GET /api/suppliers HTTP/1.1" 200 OK
+app-1  | {"timestamp": "2026-11-29T18:16:38.472913+00:00", "level": "INFO", "event": "import.started", "import_id": "69571cc7-c85f-4994-a737-c3fc060bd760", "supplier_id": 1, "file_name": "Fornecedor_1.pdf", "reason": null, "item_count": null, "pending_count": null}
+app-1  | {"timestamp": "2026-11-29T18:16:38.473008+00:00", "level": "INFO", "event": "import.failed", "import_id": "69571cc7-c85f-4994-a737-c3fc060bd760", "supplier_id": 1, "file_name": "Fornecedor_1.pdf", "reason": "duplicate_file", "item_count": null, "pending_count": null}
+app-1  | INFO:     172.25.0.1:52918 - "POST /api/imports HTTP/1.1" 409 Conflict
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports?supplier_id=1 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/price-history?supplier_id=1 HTTP/1.1" 200 OK
+app-1  | {"timestamp": "2026-11-29T18:16:38.671288+00:00", "level": "INFO", "event": "import.started", "import_id": "c31ce671-b3ac-4089-a798-6008f821531b", "supplier_id": 1, "file_name": "Fornecedor_1_v3.pdf", "reason": null, "item_count": null, "pending_count": null}
+app-1  | {"timestamp": "2026-11-29T18:16:38.671413+00:00", "level": "INFO", "event": "import.failed", "import_id": "c31ce671-b3ac-4089-a798-6008f821531b", "supplier_id": 1, "file_name": "Fornecedor_1_v3.pdf", "reason": "reference_date_before_last_import", "item_count": null, "pending_count": null}
+app-1  | INFO:     172.25.0.1:52918 - "POST /api/imports HTTP/1.1" 422 Unprocessable Entity
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports?supplier_id=1 HTTP/1.1" 200 OK
+app-1  | {"timestamp": "2026-11-29T18:16:38.870291+00:00", "level": "INFO", "event": "import.started", "import_id": "4c9c5d33-b369-47e1-85dd-6193bfc03da8", "supplier_id": 1, "file_name": "Fornecedor_1_v2.pdf", "reason": null, "item_count": null, "pending_count": null}
+app-1  | {"timestamp": "2026-11-29T18:16:38.878748+00:00", "level": "INFO", "event": "import.extracted", "import_id": "4c9c5d33-b369-47e1-85dd-6193bfc03da8", "supplier_id": 1, "file_name": "Fornecedor_1_v2.pdf", "reason": null, "item_count": 8, "pending_count": 4}
+app-1  | INFO:     172.25.0.1:52918 - "POST /api/imports HTTP/1.1" 201 Created
+app-1  | INFO:     172.25.0.1:52932 - "GET /api/products HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "GET /api/imports/4c9c5d33-b369-47e1-85dd-6193bfc03da8 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports/4c9c5d33-b369-47e1-85dd-6193bfc03da8 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "PATCH /api/imports/4c9c5d33-b369-47e1-85dd-6193bfc03da8/items/9 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "PATCH /api/imports/4c9c5d33-b369-47e1-85dd-6193bfc03da8/items/9 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports/4c9c5d33-b369-47e1-85dd-6193bfc03da8 HTTP/1.1" 200 OK
+app-1  | {"timestamp": "2026-11-29T18:16:39.156974+00:00", "level": "INFO", "event": "import.confirmed", "import_id": "4c9c5d33-b369-47e1-85dd-6193bfc03da8", "supplier_id": 1, "file_name": "Fornecedor_1_v2.pdf", "reason": null, "item_count": 8, "pending_count": 3}
+app-1  | INFO:     172.25.0.1:52918 - "POST /api/imports/4c9c5d33-b369-47e1-85dd-6193bfc03da8/confirm HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports/4c9c5d33-b369-47e1-85dd-6193bfc03da8 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports/4c9c5d33-b369-47e1-85dd-6193bfc03da8 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports/4c9c5d33-b369-47e1-85dd-6193bfc03da8 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "PATCH /api/imports/4c9c5d33-b369-47e1-85dd-6193bfc03da8/items/11 HTTP/1.1" 200 OK
+app-1  | {"timestamp": "2026-11-29T18:16:39.409605+00:00", "level": "INFO", "event": "import.item_resolved", "import_id": "4c9c5d33-b369-47e1-85dd-6193bfc03da8", "supplier_id": 1, "file_name": "Fornecedor_1_v2.pdf", "reason": null, "item_count": 8, "pending_count": 2}
+app-1  | INFO:     172.25.0.1:52918 - "POST /api/imports/4c9c5d33-b369-47e1-85dd-6193bfc03da8/items/11/resolve HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports/4c9c5d33-b369-47e1-85dd-6193bfc03da8 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports/4c9c5d33-b369-47e1-85dd-6193bfc03da8 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52932 - "GET /api/suppliers HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "GET /api/imports HTTP/1.1" 200 OK
+app-1  | {"timestamp": "2026-11-29T18:16:39.717011+00:00", "level": "INFO", "event": "import.started", "import_id": "c8fa6454-19c0-4bc0-87a3-a3895bbe4c58", "supplier_id": 1, "file_name": "Fornecedor_1_v3.pdf", "reason": null, "item_count": null, "pending_count": null}
+app-1  | {"timestamp": "2026-11-29T18:16:39.725971+00:00", "level": "INFO", "event": "import.extracted", "import_id": "c8fa6454-19c0-4bc0-87a3-a3895bbe4c58", "supplier_id": 1, "file_name": "Fornecedor_1_v3.pdf", "reason": null, "item_count": 2, "pending_count": 0}
+app-1  | INFO:     172.25.0.1:52918 - "POST /api/imports HTTP/1.1" 201 Created
+app-1  | INFO:     172.25.0.1:52932 - "GET /api/products HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "GET /api/imports/c8fa6454-19c0-4bc0-87a3-a3895bbe4c58 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports/c8fa6454-19c0-4bc0-87a3-a3895bbe4c58 HTTP/1.1" 200 OK
+app-1  | {"timestamp": "2026-11-29T18:16:39.867409+00:00", "level": "INFO", "event": "import.confirmed", "import_id": "c8fa6454-19c0-4bc0-87a3-a3895bbe4c58", "supplier_id": 1, "file_name": "Fornecedor_1_v3.pdf", "reason": null, "item_count": 2, "pending_count": 0}
+app-1  | INFO:     172.25.0.1:52918 - "POST /api/imports/c8fa6454-19c0-4bc0-87a3-a3895bbe4c58/confirm HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports/c8fa6454-19c0-4bc0-87a3-a3895bbe4c58 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "GET /importacoes/4c9c5d33-b369-47e1-85dd-6193bfc03da8 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52932 - "GET /api/products HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "GET /api/imports/4c9c5d33-b369-47e1-85dd-6193bfc03da8 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports/4c9c5d33-b369-47e1-85dd-6193bfc03da8 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "PATCH /api/imports/4c9c5d33-b369-47e1-85dd-6193bfc03da8/items/10 HTTP/1.1" 200 OK
+app-1  | {"timestamp": "2026-11-29T18:16:40.147766+00:00", "level": "INFO", "event": "import.item_resolved", "import_id": "4c9c5d33-b369-47e1-85dd-6193bfc03da8", "supplier_id": 1, "file_name": "Fornecedor_1_v2.pdf", "reason": null, "item_count": 8, "pending_count": 1}
+app-1  | INFO:     172.25.0.1:52918 - "POST /api/imports/4c9c5d33-b369-47e1-85dd-6193bfc03da8/items/10/resolve HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports/4c9c5d33-b369-47e1-85dd-6193bfc03da8 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports/4c9c5d33-b369-47e1-85dd-6193bfc03da8 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "GET /historico HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52918 - "GET /api/products HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52932 - "GET /api/suppliers HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52940 - "GET /api/imports HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52954 - "GET /api/price-history HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52954 - "GET /api/price-history?product_id=1 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/price-history?product_id=1 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52954 - "GET /api/price-history HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52954 - "GET /api/price-history?supplier_id=1&import_id=4c9c5d33-b369-47e1-85dd-6193bfc03da8 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/price-history?supplier_id=1&import_id=4c9c5d33-b369-47e1-85dd-6193bfc03da8 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/products/1 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52954 - "GET /api/products HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52940 - "GET /api/suppliers HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52954 - "GET /api/imports HTTP/1.1" 200 OK
+app-1  | {"timestamp": "2026-11-29T18:16:40.784400+00:00", "level": "INFO", "event": "import.started", "import_id": "c455e905-e112-43f6-98f7-e8b503694014", "supplier_id": 1, "file_name": "Fornecedor_2.pdf", "reason": null, "item_count": null, "pending_count": null}
+app-1  | {"timestamp": "2026-11-29T18:16:40.784547+00:00", "level": "INFO", "event": "import.failed", "import_id": "c455e905-e112-43f6-98f7-e8b503694014", "supplier_id": 1, "file_name": "Fornecedor_2.pdf", "reason": "layout_mismatch", "item_count": null, "pending_count": null}
+app-1  | INFO:     172.25.0.1:52954 - "POST /api/imports HTTP/1.1" 422 Unprocessable Entity
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports?supplier_id=1 HTTP/1.1" 200 OK
+app-1  | {"timestamp": "2026-11-29T18:16:40.948961+00:00", "level": "INFO", "event": "import.started", "import_id": "6f46a091-33fc-414f-ba32-d1f3880f90db", "supplier_id": 2, "file_name": "Fornecedor_2.pdf", "reason": null, "item_count": null, "pending_count": null}
+app-1  | {"timestamp": "2026-11-29T18:16:40.955742+00:00", "level": "INFO", "event": "import.extracted", "import_id": "6f46a091-33fc-414f-ba32-d1f3880f90db", "supplier_id": 2, "file_name": "Fornecedor_2.pdf", "reason": null, "item_count": 4, "pending_count": 4}
+app-1  | INFO:     172.25.0.1:52954 - "POST /api/imports HTTP/1.1" 201 Created
+app-1  | INFO:     172.25.0.1:52940 - "GET /api/products HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52954 - "GET /api/imports/6f46a091-33fc-414f-ba32-d1f3880f90db HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports/6f46a091-33fc-414f-ba32-d1f3880f90db HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52954 - "PATCH /api/imports/6f46a091-33fc-414f-ba32-d1f3880f90db/items/15 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52954 - "PATCH /api/imports/6f46a091-33fc-414f-ba32-d1f3880f90db/items/15 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52954 - "PATCH /api/imports/6f46a091-33fc-414f-ba32-d1f3880f90db/items/16 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52954 - "PATCH /api/imports/6f46a091-33fc-414f-ba32-d1f3880f90db/items/16 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52954 - "PATCH /api/imports/6f46a091-33fc-414f-ba32-d1f3880f90db/items/17 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports/6f46a091-33fc-414f-ba32-d1f3880f90db HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52954 - "PATCH /api/imports/6f46a091-33fc-414f-ba32-d1f3880f90db/items/18 HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports/6f46a091-33fc-414f-ba32-d1f3880f90db HTTP/1.1" 200 OK
+app-1  | {"timestamp": "2026-11-29T18:16:41.483567+00:00", "level": "INFO", "event": "import.confirmed", "import_id": "6f46a091-33fc-414f-ba32-d1f3880f90db", "supplier_id": 2, "file_name": "Fornecedor_2.pdf", "reason": null, "item_count": 4, "pending_count": 0}
+app-1  | INFO:     172.25.0.1:52954 - "POST /api/imports/6f46a091-33fc-414f-ba32-d1f3880f90db/confirm HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports/6f46a091-33fc-414f-ba32-d1f3880f90db HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52940 - "GET /api/suppliers HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52954 - "GET /api/imports HTTP/1.1" 200 OK
+app-1  | {"timestamp": "2026-11-29T18:16:41.677602+00:00", "level": "INFO", "event": "import.started", "import_id": "e99a6803-ac42-462e-aa31-62a20fc3b2ab", "supplier_id": 2, "file_name": "Fornecedor_2_v2.pdf", "reason": null, "item_count": null, "pending_count": null}
+app-1  | {"timestamp": "2026-11-29T18:16:41.683194+00:00", "level": "INFO", "event": "import.extracted", "import_id": "e99a6803-ac42-462e-aa31-62a20fc3b2ab", "supplier_id": 2, "file_name": "Fornecedor_2_v2.pdf", "reason": null, "item_count": 4, "pending_count": 0}
+app-1  | INFO:     172.25.0.1:52954 - "POST /api/imports HTTP/1.1" 201 Created
+app-1  | INFO:     172.25.0.1:52940 - "GET /api/products HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52954 - "GET /api/imports/e99a6803-ac42-462e-aa31-62a20fc3b2ab HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports/e99a6803-ac42-462e-aa31-62a20fc3b2ab HTTP/1.1" 200 OK
+app-1  | {"timestamp": "2026-11-29T18:16:41.804873+00:00", "level": "INFO", "event": "import.confirmed", "import_id": "e99a6803-ac42-462e-aa31-62a20fc3b2ab", "supplier_id": 2, "file_name": "Fornecedor_2_v2.pdf", "reason": null, "item_count": 4, "pending_count": 0}
+app-1  | INFO:     172.25.0.1:52954 - "POST /api/imports/e99a6803-ac42-462e-aa31-62a20fc3b2ab/confirm HTTP/1.1" 200 OK
+app-1  | INFO:     172.25.0.1:52912 - "GET /api/imports/e99a6803-ac42-462e-aa31-62a20fc3b2ab HTTP/1.1" 200 OK
