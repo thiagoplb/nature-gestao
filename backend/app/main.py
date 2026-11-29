@@ -5,6 +5,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.modules.importing.router import router as importing_router
 from app.modules.product.router import router as product_router
 from app.modules.supplier.router import router as supplier_router
 from app.shared.config import Settings, get_settings
@@ -31,6 +32,7 @@ def create_app() -> FastAPI:
     register_exception_handlers(app)
     app.include_router(product_router)
     app.include_router(supplier_router)
+    app.include_router(importing_router)
 
     @app.get("/api/health")
     async def health():

@@ -16,6 +16,10 @@ class DuplicateSupplierName(Exception):
         self.name = name
 
 
+async def get_supplier(session: AsyncSession, supplier_id: int) -> Supplier | None:
+    return await repository.get_by_id(session, supplier_id)
+
+
 async def create_supplier(session: AsyncSession, data: SupplierInput) -> Supplier:
     if await repository.get_by_name(session, data.name):
         raise DuplicateSupplierName(data.name)

@@ -18,6 +18,14 @@ class DuplicateProductCode(Exception):
         self.code = code
 
 
+async def get_product(session: AsyncSession, product_id: int) -> Product | None:
+    return await repository.get_by_id(session, product_id)
+
+
+async def list_active_products(session: AsyncSession) -> list[Product]:
+    return await repository.list_active(session)
+
+
 async def create_product(session: AsyncSession, data: ProductInput) -> Product:
     if await repository.get_by_code(session, data.code):
         raise DuplicateProductCode(data.code)

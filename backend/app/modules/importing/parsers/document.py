@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from io import BytesIO
 from pathlib import Path
 
 import pdfplumber
@@ -30,13 +31,9 @@ class PdfDocument:
     pages: tuple[PageWords, ...]
 
 
-def load_document(path: str | Path) -> PdfDocument:
-    try:
-        pdf = pdfplumber.open(path)
-    except Exception as exc:
-        raise PdfUnreadable(f"Could not open PDF: {path}") from exc
-    try:
-        pages = tuple(
+def _read(pdf) -> PdfDocument:
+    return PdfDocument(
+        pages=tuple(
             PageWords(
                 number=index + 1,
                 words=tuple(
@@ -52,8 +49,30 @@ def load_document(path: str | Path) -> PdfDocument:
             )
             for index, page in enumerate(pdf.pages)
         )
+    )
+
+
+def load_bytes(data: bytes) -> PdfDocument:
+    try:
+        pdf = pdfplumber.open(BytesIO(data))
     except Exception as exc:
-        raise PdfUnreadable(f"Could not read PDF: {path}") from exc
+        raise PdfUnreadable("Could not open PDF.") from exc
+    try:
+        return _read(pdf)
+    except Exception as exc:
+        raise PdfUnreadable(f"Could not read PDF: {exc}") from exc
     finally:
         pdf.close()
-    return PdfDocument(pages=pages)
+
+
+def load_document(path: str | Path) -> PdfDocument:
+    try:
+        pdf = pdfplumber.open(path)
+    except Exception as exc:
+        raise PdfUnreadable(f"Could not open PDF: {path}") from exc
+    try:
+        return _read(pdf)
+    except Exception as exc:
+        raise PdfUnreadable(f"Could not read PDF: {exc}") from exc
+    finally:
+        pdf.close()

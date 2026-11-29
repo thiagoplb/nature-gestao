@@ -3,10 +3,11 @@ export function formatMoney(value: string | null | undefined): string {
     return '—';
   }
   const negative = value.startsWith('-');
-  const [integerPart, decimalPart = '00'] = value.replace('-', '').split('.');
-  const withThousands = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  const decimals = decimalPart.padEnd(2, '0').slice(0, 2);
-  return `${negative ? '-' : ''}R$ ${withThousands},${decimals}`;
+  const amount = Math.abs(Number(value)).toLocaleString('pt-BR', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+  return `${negative ? '-' : ''}R$ ${amount}`;
 }
 
 export function formatPercent(value: string | null | undefined): string {
@@ -15,6 +16,21 @@ export function formatPercent(value: string | null | undefined): string {
   }
   const sign = Number(value) > 0 ? '+' : '';
   return `${sign}${value.replace('.', ',')}%`;
+}
+
+export function formatQuantity(value: string | null | undefined): string {
+  if (value === null || value === undefined) {
+    return '—';
+  }
+  return value.replace('.', ',');
+}
+
+export function formatDate(value: string | null | undefined): string {
+  if (value === null || value === undefined) {
+    return '—';
+  }
+  const [year, month, day] = value.slice(0, 10).split('-');
+  return `${day}/${month}/${year}`;
 }
 
 export function toDecimalInput(value: string | null): string {
