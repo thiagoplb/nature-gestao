@@ -23,5 +23,12 @@ async def list_products(session: AsyncSession, query: str | None) -> list[Produc
     return list(result.scalars().all())
 
 
+async def list_active(session: AsyncSession) -> list[Product]:
+    result = await session.execute(
+        select(Product).where(Product.status == "ACTIVE").order_by(Product.id)
+    )
+    return list(result.scalars().all())
+
+
 def build_product(data: ProductInput) -> Product:
     return Product(**data.model_dump())
