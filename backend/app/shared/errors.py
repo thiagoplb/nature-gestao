@@ -11,12 +11,16 @@ def error_body(code: str, message: str, details: dict | None = None):
 def register_exception_handlers(app: FastAPI) -> None:
     @app.exception_handler(RequestValidationError)
     async def validation_handler(_: Request, exc: RequestValidationError):
+        fields: dict[str, str] = {}
+        for error in exc.errors():
+            name = ".".join(str(part) for part in error["loc"] if part != "body")
+            fields.setdefault(name, error["msg"])
         return JSONResponse(
             status_code=422,
             content=error_body(
                 "validation_error",
                 "Dados inválidos.",
-                {"fields": exc.errors()},
+                {"fields": fields},
             ),
         )
 

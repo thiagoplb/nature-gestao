@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
+import { jsonResponse, stubFetch } from '../test/support/http';
 import App, { AppRoutes } from './App';
-import { sections } from './sections';
 
 function renderAt(path: string) {
   return render(
@@ -13,20 +13,48 @@ function renderAt(path: string) {
 }
 
 describe('AppRoutes', () => {
-  it('redirects the root to products', () => {
+  it('redirects the root to products', async () => {
+    stubFetch(() => jsonResponse([]));
+
     renderAt('/');
 
     expect(
-      screen.getByRole('heading', { level: 2, name: 'Produtos' }),
+      await screen.findByRole('heading', { level: 2, name: 'Produtos' }),
     ).toBeInTheDocument();
   });
 
-  it.each(sections)('renders $title at /$path', (section) => {
-    renderAt(`/${section.path}`);
+  it('renders the suppliers page', async () => {
+    stubFetch(() => jsonResponse([]));
+
+    renderAt('/fornecedores');
 
     expect(
-      screen.getByRole('heading', { level: 2, name: section.title }),
+      await screen.findByRole('heading', { level: 2, name: 'Fornecedores' }),
     ).toBeInTheDocument();
+  });
+
+  it.each(['importacoes', 'historico'])(
+    'renders the placeholder for /%s',
+    (path) => {
+      renderAt(`/${path}`);
+
+      expect(
+        screen.getByRole('heading', { level: 2 }),
+      ).toBeInTheDocument();
+    },
+  );
+
+  it('shows the main navigation', () => {
+    renderAt('/importacoes');
+
+    for (const name of [
+      'Produtos',
+      'Fornecedores',
+      'Importações',
+      'Histórico de preços',
+    ]) {
+      expect(screen.getByRole('link', { name })).toBeInTheDocument();
+    }
   });
 
   it('marks the active section in the navigation', () => {

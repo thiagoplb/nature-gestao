@@ -1,4 +1,5 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { jsonResponse } from '../../test/support/http';
 import {
   ApiError,
   confirmImport,
@@ -19,20 +20,6 @@ import {
 } from './client';
 import type { ProductInput } from './types';
 
-function jsonResponse(body: unknown, status = 200): Response {
-  return {
-    ok: status >= 200 && status < 300,
-    status,
-    json: async () => body,
-  } as Response;
-}
-
-function mockFetch(response: Response) {
-  const fetchMock = vi.fn().mockResolvedValue(response);
-  vi.stubGlobal('fetch', fetchMock);
-  return fetchMock;
-}
-
 const productInput: ProductInput = {
   code: 'ACU-001',
   name: 'Açúcar de coco',
@@ -42,9 +29,11 @@ const productInput: ProductInput = {
   sale_price: '50.00',
 };
 
-afterEach(() => {
-  vi.unstubAllGlobals();
-});
+function mockFetch(response: Response) {
+  const fetchMock = vi.fn().mockResolvedValue(response);
+  vi.stubGlobal('fetch', fetchMock);
+  return fetchMock;
+}
 
 describe('client requests', () => {
   it('lists products without a search term', async () => {

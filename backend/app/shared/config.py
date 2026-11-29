@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     max_upload_mb: int = 10
     run_migrations_on_start: bool = True
+    frontend_dist_dir: str | None = None
 
     @property
     def database_url(self) -> str:
