@@ -123,3 +123,59 @@ jobs:
             echo "PRs para main devem partir de stage."
             exit 1
           fi
+
+  e2e:
+    runs-on: ubuntu-latest
+    needs: [docker-build]
+    env:
+      APP_PORT: 8000
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare environment file
+        run: cp .env.example .env
+      - name: Start stack
+        run: docker compose up -d --build --wait
+      - name: Wait for health
+        run: |
+          for attempt in $(seq 1 60); do
+            if curl -fsS "http://localhost:${APP_PORT}/api/health"; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs app
+          exit 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: e2e/package-lock.json
+      - name: Install e2e dependencies
+        working-directory: e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Run E2E suite
+        working-directory: e2e
+        run: npx playwright test
+      - name: Save application logs
+        if: always()
+        run: |
+          docker compose logs app > compose-app.log
+          echo "COMPOSE_APP_LOG=${PWD}/compose-app.log" >> "$GITHUB_ENV"
+      - name: Verify import logs
+        run: |
+          read -r V2_ID FAILED_ID <<< "$(node -e "fetch('http://localhost:' + process.env.APP_PORT + '/api/imports').then((response) => response.json()).then((list) => { const v2 = list.find((item) => item.file_name === 'Fornecedor_1_v2.pdf' && item.status === 'PARTIAL'); const failed = list.find((item) => item.error_code === 'layout_mismatch'); if (!v2 || !failed) { process.exit(1); } console.log(v2.id + ' ' + failed.id); })")"
+          node scripts/check-import-logs.mjs --import-id "$V2_ID" --event import.started --event import.extracted --event import.confirmed --event import.item_resolved --log-file "$COMPOSE_APP_LOG"
+          node scripts/check-import-logs.mjs --import-id "$FAILED_ID" --event import.failed --require-reason --log-file "$COMPOSE_APP_LOG"
+      - name: Upload E2E artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-report
+          path: |
+            e2e/playwright-report
+            compose-app.log
+      - name: Stop stack
+        if: always()
+        run: docker compose down -v
