@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { formatMoney, formatPercent } from './format';
+import {
+  formatDate,
+  formatMoney,
+  formatPercent,
+  formatQuantity,
+  parseDecimalInput,
+  toDecimalInput,
+} from './format';
 
 describe('formatMoney', () => {
   it('formats an integer amount', () => {
@@ -43,5 +50,67 @@ describe('formatPercent', () => {
 
   it('uses a dash for missing values', () => {
     expect(formatPercent(null)).toBe('—');
+  });
+});
+
+describe('toDecimalInput', () => {
+  it('shows decimal points as commas', () => {
+    expect(toDecimalInput('32.00')).toBe('32,00');
+  });
+
+  it('uses an empty string for missing values', () => {
+    expect(toDecimalInput(null)).toBe('');
+  });
+});
+
+describe('parseDecimalInput', () => {
+  it('parses a brazilian decimal amount', () => {
+    expect(parseDecimalInput('32,00')).toBe('32.00');
+  });
+
+  it('removes thousands separators', () => {
+    expect(parseDecimalInput('1.234,56')).toBe('1234.56');
+  });
+
+  it('ignores the currency symbol', () => {
+    expect(parseDecimalInput('R$ 32,00')).toBe('32.00');
+  });
+
+  it('keeps integers', () => {
+    expect(parseDecimalInput('0')).toBe('0');
+  });
+
+  it('returns null for blank input', () => {
+    expect(parseDecimalInput('  ')).toBeNull();
+  });
+
+  it('returns null for invalid input', () => {
+    expect(parseDecimalInput('abc')).toBeNull();
+  });
+});
+
+describe('formatQuantity', () => {
+  it('uses a comma for decimals', () => {
+    expect(formatQuantity('1.500')).toBe('1,500');
+  });
+
+  it('uses a dash for missing values', () => {
+    expect(formatQuantity(null)).toBe('—');
+    expect(formatQuantity(undefined)).toBe('—');
+  });
+});
+
+describe('formatDate', () => {
+  it('formats a date as day, month and year', () => {
+    expect(formatDate('2026-11-01')).toBe('01/11/2026');
+  });
+
+  it('accepts timestamps and uses the date part', () => {
+    expect(formatDate('2026-11-01T10:00:00Z')).toBe('01/11/2026');
+  });
+
+  it('uses a dash for missing values', () => {
+    expect(formatDate(null)).toBe('—');
+    expect(formatDate(undefined)).toBe('—');
   });
 });

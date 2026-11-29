@@ -1,0 +1,95 @@
+﻿{
+    "imports":  [
+                    {
+                        "file":  "Fornecedor_2_v2.pdf",
+                        "status":  "COMPLETED",
+                        "reference_date":  "2026-11-15",
+                        "items":  4,
+                        "valid":  4,
+                        "pending":  0,
+                        "error":  null
+                    },
+                    {
+                        "file":  "Fornecedor_2.pdf",
+                        "status":  "COMPLETED",
+                        "reference_date":  "2026-11-01",
+                        "items":  4,
+                        "valid":  4,
+                        "pending":  0,
+                        "error":  null
+                    },
+                    {
+                        "file":  "Fornecedor_2.pdf",
+                        "status":  "FAILED",
+                        "reference_date":  "2026-11-30",
+                        "items":  0,
+                        "valid":  0,
+                        "pending":  0,
+                        "error":  "layout_mismatch"
+                    },
+                    {
+                        "file":  "Fornecedor_1_v3.pdf",
+                        "status":  "COMPLETED",
+                        "reference_date":  "2026-11-29",
+                        "items":  2,
+                        "valid":  2,
+                        "pending":  0,
+                        "error":  null
+                    },
+                    {
+                        "file":  "Fornecedor_1_v2.pdf",
+                        "status":  "PARTIAL",
+                        "reference_date":  "2026-11-15",
+                        "items":  8,
+                        "valid":  7,
+                        "pending":  1,
+                        "error":  null
+                    },
+                    {
+                        "file":  "Fornecedor_1_v3.pdf",
+                        "status":  "FAILED",
+                        "reference_date":  "2026-10-01",
+                        "items":  0,
+                        "valid":  0,
+                        "pending":  0,
+                        "error":  "reference_date_before_last_import"
+                    },
+                    {
+                        "file":  "Fornecedor_1.pdf",
+                        "status":  "FAILED",
+                        "reference_date":  "2026-11-29",
+                        "items":  0,
+                        "valid":  0,
+                        "pending":  0,
+                        "error":  "duplicate_file"
+                    },
+                    {
+                        "file":  "Fornecedor_1.pdf",
+                        "status":  "COMPLETED",
+                        "reference_date":  "2026-11-01",
+                        "items":  4,
+                        "valid":  4,
+                        "pending":  0,
+                        "error":  null
+                    }
+                ],
+    "products":  [
+                     {
+                         "code":  "ACU-001",
+                         "sale_price":  "50.00"
+                     },
+                     {
+                         "code":  "ADO-001",
+                         "sale_price":  "120.00"
+                     },
+                     {
+                         "code":  "CHA-001",
+                         "sale_price":  "25.00"
+                     },
+                     {
+                         "code":  "CAM-001",
+                         "sale_price":  "22.00"
+                     }
+                 ],
+    "price_history_entries":  21
+}

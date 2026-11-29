@@ -40,4 +40,31 @@ async def test_validation_error_envelope():
     assert response.status_code == 422
     body = response.json()
     assert body["error"]["code"] == "validation_error"
-    assert "fields" in body["error"]["details"]
+    assert body["error"]["details"]["fields"] == {"name": "Campo obrigatório."}
+
+
+@pytest.mark.asyncio
+async def test_field_messages_are_portuguese():
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        response = await client.post(
+            "/api/products", json={"code": "", "name": "Acucar", "unit": "KG"}
+        )
+    assert response.status_code == 422
+    fields = response.json()["error"]["details"]["fields"]
+    assert fields["code"] == "Deve ter ao menos 1 caractere."
+
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        response = await client.post("/api/suppliers", json={"name": "F", "layout_code": "nope"})
+    assert response.status_code == 422
+    fields = response.json()["error"]["details"]["fields"]
+    assert fields["layout_code"] == "Valor inválido."
+
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        response = await client.post(
+            "/api/products",
+            json={"code": "C1", "name": "Acucar", "unit": "KG", "purchase_price": "abc"},
+        )
+    assert response.status_code == 422
+    fields = response.json()["error"]["details"]["fields"]
+    assert fields["purchase_price"] == "Deve ser um número válido."

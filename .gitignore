@@ -1,6 +1,7 @@
 .maestri/
 .env
 backend/.venv/
+backend/.coverage
 backend/coverage.xml
 backend/test-results/
 backend/__pycache__/
